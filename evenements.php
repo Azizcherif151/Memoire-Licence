@@ -71,9 +71,12 @@ $tous_clients = $pdo->query("SELECT id_client, nom_complet FROM clients")->fetch
                     <?php endif; ?>
                 </td>
                 <td>
-                    <a href="planning.php?id=<?php echo $ev['id_evenement']; ?>" class="btn btn-sm btn-outline-primary">
+                    <a href="planing.php?id=<?php echo $ev['id_evenement']; ?>" class="btn btn-sm btn-outline-primary">
                         <i class="bi bi-calendar-check"></i> Planning
                     </a>
+                     <a href="imprimer_recu.php?id=<?php echo $ev['id_evenement']; ?>" target="_blank" class="btn btn-sm btn-dark">
+    <i class="bi bi-printer"></i> Reçu
+</a>
                 </td>
             </tr>
             <?php endforeach; ?>
@@ -128,7 +131,8 @@ $tous_clients = $pdo->query("SELECT id_client, nom_complet FROM clients")->fetch
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="submit" name="creer_evenement" class="btn btn-primary px-4">Valider et Générer le Reçu (E11)</button>
+                <button type="submit" name="creer_evenement" class="btn btn-primary px-4">Valider et Générer le Reçu </button>
+               
             </div>
         </form>
     </div>
