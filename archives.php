@@ -56,7 +56,7 @@ $archives = $stmt->fetchAll();
                             </div>
                         </div>
                         <div class="card-footer bg-white border-0">
-                            <a href="planning.php?id=<?php echo $arch['id_evenement']; ?>" class="btn btn-outline-secondary w-100 btn-sm">
+                            <a href="planing.php?id=<?php echo $arch['id_evenement']; ?>" class="btn btn-outline-secondary w-100 btn-sm">
                                 Consulter le dossier complet
                             </a>
                         </div>
