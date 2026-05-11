@@ -9,7 +9,17 @@ if (!isset($_GET['id'])) {
 }
 
 $id_ev = $_GET['id'];
-
+// Dans la partie PHP de planning.php
+if (isset($_POST['cloturer'])) {
+    
+    // SÉCURITÉ : Bloquer si c'est un agent qui tente de forcer l'envoi
+    if($_SESSION['role'] == 'agent') {
+        echo "<div class='alert alert-danger'>Action interdite pour votre profil.</div>";
+    } else {
+        $obs = htmlspecialchars($_POST['observations']);
+        // ... Ton code de mise à jour SQL ici ...
+    }
+}
 // 2. Action : Valider une tâche (Mise à jour du statut)
 if (isset($_GET['action']) && $_GET['action'] == 'valider' && isset($_GET['tache_id'])) {
     $t_id = $_GET['tache_id'];
@@ -59,7 +69,7 @@ $liste_taches = $taches->fetchAll();
         <p class="text-muted">Client : <strong><?php echo $event['nom_complet']; ?></strong> | Code : <span class="badge bg-dark"><?php echo $event['num_suivi_unique']; ?></span></p>
     </div>
     <div class="col-md-4 text-end">
-        <?php if($event['statut_evenement'] != 'cloture'): ?>
+        <?php if($_SESSION['role'] != 'agent' && $event['statut_evenement'] != 'cloture'): ?>
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalTache">
                 <i class="bi bi-plus"></i> Ajouter une mission
             </button>
@@ -110,20 +120,22 @@ $liste_taches = $taches->fetchAll();
         </div>
 
         <?php if($event['statut_evenement'] != 'cloture'): ?>
-            <?php if($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'responsable'): ?>
-            <div class="card border-danger shadow-sm">
-                <div class="card-body">
-                    <h6 class="text-danger fw-bold">Clôture du projet (E10)</h6>
-                    <form method="POST">
-                        <textarea name="observations" class="form-control form-control-sm mb-2" placeholder="Observations finales (E7)..." required></textarea>
-                        <button type="submit" name="cloturer" class="btn btn-danger btn-sm w-100">Clôturer & Archiver</button>
-                    </form>
-                </div>
+    
+    <?php if($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'responsable'): ?>
+        <div class="card border-danger shadow-sm">
+            <div class="card-body">
+                <h6 class="text-danger fw-bold">Clôture du projet (E10)</h6>
+                <form method="POST">
+                    <textarea name="observations" class="form-control form-control-sm mb-2" placeholder="Observations finales (E7)..." required></textarea>
+                    <button type="submit" name="cloturer" class="btn btn-danger btn-sm w-100">Clôturer & Archiver</button>
+                </form>
             </div>
-            <?php endif; ?>
-        <?php else: ?>
-            <div class="alert alert-secondary text-center fw-bold">ÉVÉNEMENT ARCHIVÉ</div>
-        <?php endif; ?>
+        </div>
+    <?php endif; ?>
+
+<?php else: ?>
+    <div class="alert alert-secondary text-center fw-bold">ÉVÉNEMENT ARCHIVÉ</div>
+<?php endif; ?>
     </div>
 </div>
 

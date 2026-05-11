@@ -2,7 +2,7 @@
 require_once 'config/db.php';
 
 if (!isset($_GET['id'])) { die("ID manquant"); }
-
+if($_SESSION['role'] == 'agent') { die("Accès refusé : Droits insuffisants pour générer des documents."); }
 $stmt = $pdo->prepare("SELECT e.*, c.nom_complet, c.telephone FROM evenements e JOIN clients c ON e.id_client = c.id_client WHERE e.id_evenement = ?");
 $stmt->execute([$_GET['id']]);
 $ev = $stmt->fetch();
